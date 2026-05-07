@@ -1,0 +1,12 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: ruby -Ilib -e "require 'plato-client'; c = Plato::Client.new('http://localhost:8847'); s = c.status; puts s ? 'PLATO OK: ' + s['rooms'].keys.count.to_s + ' rooms' : 'PLATO FAIL'"
